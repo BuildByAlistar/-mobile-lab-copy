@@ -1,0 +1,582 @@
+:root {
+  --brand-primary: #0f172a;
+  --brand-secondary: #1e293b;
+  --brand-accent: #f97316;
+  --brand-light: #f8fafc;
+  --brand-muted: #64748b;
+  --brand-border: #e2e8f0;
+
+  --a4-width: 794px;
+  --a4-height: 1123px;
+  --a4-padding-inline: 94px;
+
+  --preview-gutter: 36px;
+  --surface-bg: #e8edf4;
+  --paper-bg: #ffffff;
+  --paper-shadow: 0 12px 34px rgba(15, 23, 42, 0.14);
+  --paper-border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--surface-bg);
+  color: var(--brand-secondary);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+table {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Editor Layout */
+.editor-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  flex: 0 0 250px;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar button {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: none;
+  cursor: pointer;
+  background: #1e293b;
+  color: #ffffff;
+  border-radius: 6px;
+  transition: background 140ms ease;
+}
+
+.sidebar button:hover {
+  background: #273449;
+}
+
+.preview {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--preview-gutter);
+  background:
+    radial-gradient(circle at top right, rgba(203, 213, 225, 0.32), transparent 36%),
+    linear-gradient(180deg, #eef2f7 0%, #e5eaf1 100%);
+}
+
+.preview-placeholder {
+  margin: 0;
+  padding: 24px;
+  color: var(--brand-muted);
+  text-align: center;
+}
+
+.document-stage {
+  width: 100%;
+  min-height: 100%;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+/* A4 Surface */
+.document {
+  width: min(var(--a4-width), 100%);
+  min-height: var(--a4-height);
+  margin: 0 auto;
+  position: relative;
+  background: var(--paper-bg);
+  border: var(--paper-border);
+  box-shadow: var(--paper-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.document::before {
+  content: "Build By Alistar";
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 80px;
+  color: rgba(15, 23, 42, 0.03);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Locked Header */
+.document-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 30px var(--a4-padding-inline) 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--brand-border);
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.document-header img {
+  height: 50px;
+  width: auto;
+  max-width: 44%;
+  flex: 0 0 auto;
+}
+
+.document-company {
+  text-align: right;
+}
+
+.document-company h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.document-company p {
+  margin: 2px 0;
+  font-size: 12px;
+  color: var(--brand-muted);
+  line-height: 1.45;
+}
+
+/* Editable Body Only */
+.document-body {
+  flex: 1 1 auto;
+  padding: 28px var(--a4-padding-inline) 26px;
+  position: relative;
+  z-index: 1;
+}
+
+.document-body[contenteditable="true"] {
+  outline: none;
+  cursor: text;
+}
+
+.document-body[contenteditable="true"]:focus {
+  box-shadow: inset 0 0 0 2px rgba(249, 115, 22, 0.3);
+  border-radius: 2px;
+}
+
+/* Locked Footer */
+.document-footer {
+  margin-top: auto;
+  padding: 14px var(--a4-padding-inline) 20px;
+  border-top: 1px solid var(--brand-border);
+  color: var(--brand-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  position: relative;
+  z-index: 1;
+}
+
+/* Typography */
+h1 {
+  margin: 0 0 20px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+h2 {
+  margin: 36px 0 14px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+h3 {
+  margin: 28px 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--brand-secondary);
+}
+
+ul,
+ol {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.small-text {
+  font-size: 12px;
+  color: var(--brand-muted);
+}
+
+.document-badge {
+  display: inline-block;
+  background: var(--brand-accent);
+  color: #ffffff;
+  padding: 4px 12px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.document-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+.section-divider {
+  margin: 0 0 28px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-accent), transparent);
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+.invoice-table th,
+.invoice-table td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--brand-border);
+  font-size: 14px;
+}
+
+.invoice-table th {
+  text-align: left;
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.insert-block {
+  margin: 20px 0;
+}
+
+.image-block img {
+  max-width: 100%;
+  margin: 20px 0;
+  border-radius: 8px;
+}
+
+.video-block video {
+  width: 100%;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.video-pdf {
+  display: none;
+}
+
+.video-link {
+  background: #f26522;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.link-card {
+  border: 1px solid #eee;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.link-card h4 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: var(--brand-primary);
+}
+
+.link-button {
+  display: inline-block;
+  background: #f26522;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.login-box {
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 6px;
+  background: #fafafa;
+}
+
+.login-box button {
+  margin: 4px 0 12px;
+  background: var(--brand-primary);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.context-menu {
+  position: absolute;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  padding: 8px;
+  z-index: 9999;
+  min-width: 220px;
+}
+
+.context-menu button {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 4px;
+  color: var(--brand-secondary);
+  cursor: pointer;
+}
+
+.context-menu button:hover {
+  background: #f1f5f9;
+}
+
+.info-box {
+  background: #f1f5f9;
+  padding: 20px;
+  border-left: 4px solid var(--brand-accent);
+  margin: 30px 0;
+}
+
+.doc-image {
+  width: 100%;
+  margin: 30px 0;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--brand-accent);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.editor-panel {
+  width: 100%;
+  height: 280px;
+}
+
+/* Standalone export */
+body.standalone-export {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body.standalone-export .document-stage {
+  padding: var(--preview-gutter);
+}
+
+@media screen and (max-width: 980px) {
+  .sidebar {
+    width: 220px;
+    flex-basis: 220px;
+  }
+
+  .preview {
+    padding: 24px;
+  }
+}
+
+@media screen and (max-width: 860px) {
+  .editor-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-basis: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .preview {
+    padding: 16px;
+  }
+}
+
+/* Print */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: var(--a4-width);
+    min-height: auto;
+    background: #ffffff !important;
+    overflow: visible !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .sidebar {
+    display: none !important;
+  }
+
+  .editor-container {
+    display: block !important;
+    min-height: 0 !important;
+  }
+
+  .preview,
+  body.standalone-export .document-stage {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .document-stage {
+    display: block !important;
+    width: var(--a4-width);
+    min-height: 0 !important;
+  }
+
+  .document {
+    width: var(--a4-width) !important;
+    min-height: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  header.document-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 20px var(--a4-padding-inline) 14px;
+    border-bottom: 1px solid var(--brand-border);
+    background: #ffffff;
+    z-index: 1000;
+    margin-bottom: 0;
+  }
+
+  .document-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .document-footer::after {
+    content: "Page " counter(page);
+    content: "Page " counter(page) " of " counter(pages);
+    float: right;
+    font-size: 11px;
+  }
+
+  footer.document-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 10px var(--a4-padding-inline) 16px;
+    border-top: 1px solid var(--brand-border);
+    background: #ffffff;
+    z-index: 1000;
+  }
+
+  main.document-body {
+    margin-top: 140px;
+    margin-bottom: 100px;
+    padding: 0 var(--a4-padding-inline);
+  }
+
+  .video-html {
+    display: none !important;
+  }
+
+  .video-pdf {
+    display: block !important;
+    font-weight: bold;
+    color: #f26522;
+    margin-top: 10px;
+  }
+
+  .insert-block {
+    page-break-inside: avoid;
+  }
+
+  img {
+    page-break-inside: avoid;
+  }
+}

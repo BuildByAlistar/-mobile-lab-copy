@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BuildbyAlistar Studio</title>
+  <link rel="stylesheet" href="brand/brand.css">
+</head>
+
+<body>
+<div class="editor-container">
+  <div class="sidebar">
+    <h3>Templates</h3>
+
+    <button onclick="newBlankDocument()">New Blank Document</button>
+    <button onclick="loadTemplate('cover')">Cover Page</button>
+    <button onclick="loadTemplate('letter')">Letter</button>
+    <button onclick="loadTemplate('proposal')">Proposal</button>
+    <button onclick="loadTemplate('invoice')">Invoice</button>
+    <button onclick="loadTemplate('company-profile')">Company Profile</button>
+    <button onclick="loadTemplate('demo-guide')">Demo Guide</button>
+
+    <hr style="margin:20px 0; border-color:#334155;">
+
+    <h3>Export</h3>
+    <button onclick="printDocument()">Export PDF</button>
+    <button onclick="saveHTML()">Download HTML</button>
+
+    <hr style="margin:20px 0; border-color:#334155;">
+
+    <h3>Demo &amp; Assets</h3>
+    <button onclick="insertImage()">Insert Image</button>
+    <button onclick="insertVideo()">Insert Video</button>
+    <button onclick="insertWebsiteLink()">Insert Website Link</button>
+    <button onclick="insertLoginCredentials()">Insert Login Credentials</button>
+  </div>
+
+  <div class="preview">
+    <div class="document-stage" id="previewArea">
+      <div class="document">
+        <header class="document-header">
+          <img id="companyLogo" />
+          <div class="document-company">
+            <h3>Build By Alistar</h3>
+            <p>www.buildbyalistar.com</p>
+            <p>support@buildbyalistar.com</p>
+            <p>+971 558796245</p>
+          </div>
+        </header>
+
+        <main class="document-body" id="templateContainer" contenteditable="true">
+          <p class="preview-placeholder">Select a template to begin.</p>
+        </main>
+
+        <footer class="document-footer">&copy; 2026 Build By Alistar &mdash; All Rights Reserved</footer>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="editorContextMenu" class="context-menu" hidden>
+  <button type="button" onclick="insertImage(); hideContextMenu();">Insert Image</button>
+  <button type="button" onclick="insertVideo(); hideContextMenu();">Insert Video</button>
+  <button type="button" onclick="insertWebsiteLink(); hideContextMenu();">Insert Website Link</button>
+  <button type="button" onclick="insertLoginCredentials(); hideContextMenu();">Insert Login Credentials</button>
+</div>
+
+<script src="brand/brand.js"></script>
+<script src="brand/components.js"></script>
+<script src="editor.js"></script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getStorage, ref, uploadBytes, getDownloadURL } 
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAN9cxWPJDxQVUsC1TR3ubvmrMC2a_ZdKA",
+    authDomain: "buildbystar-a109d.firebaseapp.com",
+    projectId: "buildbystar-a109d",
+    storageBucket: "buildbystar-a109d.firebasestorage.app",
+    messagingSenderId: "969895704358",
+    appId: "1:969895704358:web:64d1f75edcee4cc95233e7"
+  };
+  const app = initializeApp(firebaseConfig);
+  const storage = getStorage(app);
+
+  window.firebaseStorage = {
+    storage,
+    ref,
+    uploadBytes,
+    getDownloadURL
+  };
+</script>

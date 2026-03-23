@@ -1,0 +1,13 @@
+{
+  "hosting": [
+    {
+      "target": "studio",
+      "public": ".",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ]
+    }
+  ]
+}
